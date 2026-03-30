@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefix-cached-hillclimb"
+version = "0.1.0"
+description = "Standalone prefix-cached prompt search benchmark for Apple Silicon and MLX."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+mlx = [
+  "mlx>=0.25.0",
+  "mlx-lm>=0.23.0",
+]
+
+[project.scripts]
+prefix-hillclimb-benchmark = "prefix_cached_hillclimb.benchmark:main"
+prefix-hillclimb-animate = "prefix_cached_hillclimb.animate_grid_evolution:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
